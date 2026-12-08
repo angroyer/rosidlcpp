@@ -129,7 +129,7 @@ auto generate_member_for_cdr_serialize(const nlohmann::json& member, const std::
       } else {
         strlist.emplace_back("  for (size_t i = 0; i < " + std::to_string(member["type"]["size"].get<size_t>()) + "; i++) {");
         if (rosidlcpp_core::is_namespaced(member["type"]["value_type"])) {
-          strlist.emplace_back("    " + fmt::format("{}", fmt::join(member["type"]["value_type"]["namespaces"], "::")) + "::typesupport_fastrtps_cpp::cdr_serialize" + suffix + "(");
+          strlist.emplace_back("    " + fmt::format("{}", fmt::join(member["type"]["value_type"]["namespaces"].get<std::vector<std::string>>(), "::")) + "::typesupport_fastrtps_cpp::cdr_serialize" + suffix + "(");
           strlist.emplace_back("      ros_message." + member["name"].get<std::string>() + "[i],");
           strlist.emplace_back("      cdr);");
         } else {
@@ -165,7 +165,7 @@ auto generate_member_for_cdr_serialize(const nlohmann::json& member, const std::
           } else if (!rosidlcpp_core::is_namespaced(member["type"]["value_type"])) {
             strlist.emplace_back("    cdr << ros_message." + member["name"].get<std::string>() + "[i];");
           } else {
-            strlist.emplace_back("    " + fmt::format("{}", fmt::join(member["type"]["value_type"]["namespaces"], "::"), member["type"]["value_type"]["name"]) + "::typesupport_fastrtps_cpp::cdr_serialize" + suffix + "(");
+            strlist.emplace_back("    " + fmt::format("{}", fmt::join(member["type"]["value_type"]["namespaces"].get<std::vector<std::string>>(), "::")) + "::typesupport_fastrtps_cpp::cdr_serialize" + suffix + "(");
             strlist.emplace_back("      ros_message." + member["name"].get<std::string>() + "[i],");
             strlist.emplace_back("      cdr);");
           }
@@ -185,7 +185,7 @@ auto generate_member_for_cdr_serialize(const nlohmann::json& member, const std::
   } else if (!rosidlcpp_core::is_namespaced(member["type"])) {
     strlist.emplace_back("cdr << ros_message." + member["name"].get<std::string>() + ";");
   } else {
-    strlist.emplace_back(fmt::format("{}", fmt::join(member["type"]["namespaces"], "::"), member["type"]["name"]) + "::typesupport_fastrtps_cpp::cdr_serialize" + suffix + "(");
+    strlist.emplace_back(fmt::format("{}", fmt::join(member["type"]["namespaces"].get<std::vector<std::string>>(), "::")) + "::typesupport_fastrtps_cpp::cdr_serialize" + suffix + "(");
     strlist.emplace_back("  ros_message." + member["name"].get<std::string>() + ",");
     strlist.emplace_back("  cdr);");
   }
@@ -226,7 +226,7 @@ auto generate_member_for_get_serialized_size(const nlohmann::json& member, const
     } else {
       strlist.emplace_back("  for (size_t index = 0; index < array_size; ++index) {");
       strlist.emplace_back("    current_alignment +=");
-      strlist.emplace_back("      " + fmt::format("{}", fmt::join(member["type"]["value_type"]["namespaces"], "::")) + "::typesupport_fastrtps_cpp::get_serialized_size" + suffix + "(");
+      strlist.emplace_back("      " + fmt::format("{}", fmt::join(member["type"]["value_type"]["namespaces"].get<std::vector<std::string>>(), "::")) + "::typesupport_fastrtps_cpp::get_serialized_size" + suffix + "(");
       strlist.emplace_back("      ros_message." + member["name"].get<std::string>() + "[index], current_alignment);");
       strlist.emplace_back("  }");
     }
@@ -247,7 +247,7 @@ auto generate_member_for_get_serialized_size(const nlohmann::json& member, const
       strlist.emplace_back("}");
     } else {
       strlist.emplace_back("current_alignment +=");
-      strlist.emplace_back("  " + fmt::format("{}", fmt::join(member["type"]["namespaces"], "::"), member["type"]["name"]) + "::typesupport_fastrtps_cpp::get_serialized_size" + suffix + "(");
+      strlist.emplace_back("  " + fmt::format("{}", fmt::join(member["type"]["namespaces"].get<std::vector<std::string>>(), "::")) + "::typesupport_fastrtps_cpp::get_serialized_size" + suffix + "(");
       strlist.emplace_back("  ros_message." + member["name"].get<std::string>() + ", current_alignment);");
     }
   }
@@ -326,7 +326,7 @@ auto generate_member_for_max_serialized_size(const nlohmann::json& member, const
     strlist.emplace_back("    bool inner_full_bounded;");
     strlist.emplace_back("    bool inner_is_plain;");
     strlist.emplace_back("    size_t inner_size =");
-    strlist.emplace_back("      " + fmt::format("{}", fmt::join(type["namespaces"], "::")) + "::typesupport_fastrtps_cpp::max_serialized_size" + suffix + "_" + type["name"].get<std::string>() + "(");
+    strlist.emplace_back("      " + fmt::format("{}", fmt::join(type["namespaces"].get<std::vector<std::string>>(), "::")) + "::typesupport_fastrtps_cpp::max_serialized_size" + suffix + "_" + type["name"].get<std::string>() + "(");
     strlist.emplace_back("      inner_full_bounded, inner_is_plain, current_alignment);");
     strlist.emplace_back("    last_member_size += inner_size;");
     strlist.emplace_back("    current_alignment += inner_size;");

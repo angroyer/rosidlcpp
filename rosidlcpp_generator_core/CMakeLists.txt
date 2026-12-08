@@ -14,6 +14,7 @@ find_package(fmt REQUIRED)
 find_package(rosidlcpp_parser REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED src/${PROJECT_NAME}/generator_base.cpp src/${PROJECT_NAME}/generator_utils.cpp)
+set_target_properties(${PROJECT_NAME} PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
 target_link_libraries(${PROJECT_NAME} nlohmann_json::nlohmann_json fmt::fmt rosidlcpp_parser::rosidlcpp_parser)
 target_include_directories(${PROJECT_NAME} PUBLIC
   "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
@@ -21,6 +22,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 
 install(TARGETS ${PROJECT_NAME}
   EXPORT export_${PROJECT_NAME}
+  RUNTIME DESTINATION bin
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
 )
@@ -33,6 +35,9 @@ if(BUILD_TESTING)
   ament_add_gtest(rosidlcpp_generator_core_test test/unit/rosidlcpp_generator_core_test.cpp)
   target_link_libraries(rosidlcpp_generator_core_test ${PROJECT_NAME})
   target_include_directories(rosidlcpp_generator_core_test PUBLIC include)
+
+  ament_add_gtest(rosidlcpp_generator_core_path_test test/generator_core_path_test.cpp)
+  target_link_libraries(rosidlcpp_generator_core_path_test ${PROJECT_NAME})
 endif()
 
 ament_export_include_directories("include/${PROJECT_NAME}")

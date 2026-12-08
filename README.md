@@ -122,6 +122,14 @@ colcon build --base-paths src/rosidlcpp --cmake-args -DCMAKE_BUILD_TYPE=Release
 source install/setup.bash
 ```
 
+For a Windows build, start the Visual Studio x64 developer PowerShell, activate
+an existing ROS 2 environment with Python, colcon and Ninja, and source its
+`setup.ps1`. Then run:
+
+```powershell
+colcon build --base-paths . --merge-install --cmake-args -G Ninja -DCMAKE_BUILD_TYPE=Release
+```
+
 ### Usage
 
 1. Make sure to remove any previously built interface packages from your build/install directories.

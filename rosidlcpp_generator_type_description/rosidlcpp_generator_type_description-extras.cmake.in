@@ -10,7 +10,7 @@ if(NOT USE_ROSIDL_GENERATORS)
     "rosidlcpp_generator_type_description:rosidlcpp_generator_type_description_generate_interfaces.cmake"
   )
 
-  set(rosidlcpp_generator_type_description_BIN "${rosidlcpp_generator_type_description_DIR}/../../../lib/rosidlcpp_generator_type_description/rosidlcpp_generator_type_description")
+  set(rosidlcpp_generator_type_description_BIN "${rosidlcpp_generator_type_description_DIR}/../../../lib/rosidlcpp_generator_type_description/rosidlcpp_generator_type_description@CMAKE_EXECUTABLE_SUFFIX@")
   normalize_path(rosidlcpp_generator_type_description_BIN "${rosidlcpp_generator_type_description_BIN}")
 
 endif()

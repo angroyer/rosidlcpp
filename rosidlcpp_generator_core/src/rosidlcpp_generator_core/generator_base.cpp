@@ -166,7 +166,7 @@ void GeneratorEnvironment::write_template(const inja::Template& template_object,
   std::string result = render(template_object, data);
 
   if (add_bom_if_needed && rosidlcpp_parser::has_non_ascii(result)) {
-    result = "\ufeff// NOLINT: This file starts with a BOM since it contain non-ASCII characters\n" + result;
+    result = "\xef\xbb\xbf// NOLINT: This file starts with a BOM since it contain non-ASCII characters\n" + result;
   }
 
   // Check if the new content is different from the existing content
@@ -177,15 +177,12 @@ void GeneratorEnvironment::write_template(const inja::Template& template_object,
   compare_and_write(std::filesystem::path{output_path} / output_file, result);
 };
 
-std::vector<std::pair<std::string, std::string>> parse_pairs(const std::vector<std::string> list) {
+std::vector<std::pair<std::string, std::string>> parse_pairs(const std::vector<std::string>& list, bool first_is_path = false) {
   std::vector<std::pair<std::string, std::string>> result;
   for (const auto& v : list) {
-    std::istringstream ss(v);
-
-    std::string first, second;
-    std::getline(ss, first, ':');
-    std::getline(ss, second, ':');
-    result.push_back({first, second});
+    const bool has_drive = first_is_path && v.size() > 2 && v[1] == ':' && (v[2] == '/' || v[2] == '\\');
+    const auto separator = v.find(':', has_drive ? 2 : 0);
+    result.emplace_back(v.substr(0, separator), separator == std::string::npos ? "" : v.substr(separator + 1));
   }
   return result;
 }
@@ -203,7 +200,7 @@ GeneratorArguments parse_arguments(const std::string& filepath) {
   }
 
   if (data.contains("idl_tuples")) {
-    result.idl_tuples = parse_pairs(data["idl_tuples"]);
+    result.idl_tuples = parse_pairs(data["idl_tuples"], true);
   }
   if (data.contains("ros_interface_files")) {
     result.ros_interface_files = data["ros_interface_files"];

@@ -2,6 +2,6 @@
 
 include("${CMAKE_CURRENT_LIST_DIR}/register_py.cmake")
 rosidlcpp_generator_py_extras(
-  "${rosidlcpp_generator_py_DIR}/../../../lib/rosidlcpp_generator_py/rosidlcpp_generator_py"
+  "${rosidlcpp_generator_py_DIR}/../../../lib/rosidlcpp_generator_py/rosidlcpp_generator_py@CMAKE_EXECUTABLE_SUFFIX@"
   "${rosidlcpp_generator_py_DIR}/../resource"
 )

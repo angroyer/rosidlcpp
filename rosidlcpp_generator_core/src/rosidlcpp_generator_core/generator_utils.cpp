@@ -289,7 +289,7 @@ auto is_service_type(const nlohmann::json& type) -> bool {
  */
 
 auto type_to_c_typename(const nlohmann::json& type) -> std::string {
-  return fmt::format("{}__{}", fmt::join(type["namespaces"], "__"), type["name"].get<std::string>());
+  return fmt::format("{}__{}", fmt::join(type["namespaces"].get<std::vector<std::string>>(), "__"), type["name"].get<std::string>());
 }
 
 auto basetype_to_c(const nlohmann::json& type) -> std::string {

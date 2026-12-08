@@ -106,7 +106,7 @@ auto get_imports(const nlohmann::json& members) -> nlohmann::json {
     if (rosidlcpp_core::is_nestedtype(type)) {
       type = member["type"]["value_type"];
     }
-    if (member["name"] !=
+    if (member["name"].get<std::string>() !=
         rosidlcpp_core::EMPTY_STRUCTURE_REQUIRED_MEMBER_NAME) {
       if (!result.contains("import builtins"))
         result["import builtins"] = nlohmann::json::array();
@@ -280,7 +280,7 @@ auto value_to_py(const nlohmann::json& type, const nlohmann::json& value) -> nlo
     return primitive_value_to_py(type, value);
   }
 
-  std::vector<nlohmann::json> py_values;
+  std::vector<std::string> py_values;
   for (const auto& single_value : value) {
     auto py_value =
         primitive_value_to_py(type["value_type"], single_value);

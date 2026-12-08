@@ -20,7 +20,7 @@ if(NOT USE_ROSIDL_GENERATORS)
     "rosidlcpp_typesupport_introspection_c:rosidlcpp_typesupport_introspection_c_generate_interfaces.cmake"
   )
 
-  set(rosidlcpp_typesupport_introspection_c_BIN "${rosidlcpp_typesupport_introspection_c_DIR}/../../../lib/rosidlcpp_typesupport_introspection_c/rosidlcpp_typesupport_introspection_c")
+  set(rosidlcpp_typesupport_introspection_c_BIN "${rosidlcpp_typesupport_introspection_c_DIR}/../../../lib/rosidlcpp_typesupport_introspection_c/rosidlcpp_typesupport_introspection_c@CMAKE_EXECUTABLE_SUFFIX@")
   normalize_path(rosidlcpp_typesupport_introspection_c_BIN "${rosidlcpp_typesupport_introspection_c_BIN}")
 
   set(rosidlcpp_typesupport_introspection_c_TEMPLATE_DIR "${rosidlcpp_typesupport_introspection_c_DIR}/../resource")

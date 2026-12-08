@@ -14,6 +14,7 @@ find_package(nlohmann_json REQUIRED)
 find_package(fmt REQUIRED)
 
 add_library(rosidlcpp_parser SHARED src/rosidlcpp_parser/rosidlcpp_parser.cpp)
+set_target_properties(rosidlcpp_parser PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
 target_link_libraries(rosidlcpp_parser nlohmann_json::nlohmann_json fmt::fmt)
 target_include_directories(rosidlcpp_parser PUBLIC
   "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"

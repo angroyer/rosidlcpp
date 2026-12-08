@@ -26,7 +26,7 @@ else()
     )
 
 
-    set(rosidlcpp_typesupport_fastrtps_cpp_BIN "${rosidlcpp_typesupport_fastrtps_cpp_DIR}/../../../lib/rosidlcpp_typesupport_fastrtps_cpp/rosidlcpp_typesupport_fastrtps_cpp")
+    set(rosidlcpp_typesupport_fastrtps_cpp_BIN "${rosidlcpp_typesupport_fastrtps_cpp_DIR}/../../../lib/rosidlcpp_typesupport_fastrtps_cpp/rosidlcpp_typesupport_fastrtps_cpp@CMAKE_EXECUTABLE_SUFFIX@")
     normalize_path(rosidlcpp_typesupport_fastrtps_cpp_BIN "${rosidlcpp_typesupport_fastrtps_cpp_BIN}")
 
     set(rosidlcpp_typesupport_fastrtps_cpp_TEMPLATE_DIR "${rosidlcpp_typesupport_fastrtps_cpp_DIR}/../resource")

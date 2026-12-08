@@ -325,7 +325,7 @@ auto msg_type_only_to_cpp(const nlohmann::json &type) -> std::string {
   if (rosidlcpp_core::is_primitive(main_type) || rosidlcpp_core::is_string(main_type)) {
     cpp_type = MSG_TYPE_TO_CPP.at(main_type["name"].get<std::string>());
   } else if (rosidlcpp_core::is_namespaced(main_type)) {
-    cpp_type = fmt::format("{}::{}_<ContainerAllocator>", fmt::join(main_type["namespaces"], "::"), main_type["name"].get<std::string>());
+    cpp_type = fmt::format("{}::{}_<ContainerAllocator>", fmt::join(main_type["namespaces"].get<std::vector<std::string>>(), "::"), main_type["name"].get<std::string>());
   } else {
     throw std::invalid_argument("Unknown type encountered: " + type["name"].get<std::string>());
   }
@@ -375,7 +375,7 @@ auto get_includes(const nlohmann::json &message, const std::string &suffix) {
       if ((message["type"]["namespaces"].back() == "action" ||
            message["type"]["namespaces"].back() == "srv") &&
           (type["name"].get<std::string>().ends_with("_Request") || type["name"].get<std::string>().ends_with("_Response"))) {
-        type_name = fmt::format("{}::{}", fmt::join(type["namespaces"], "::"), strip_end_until_char(type["name"].get<std::string>(), '_'));
+        type_name = fmt::format("{}::{}", fmt::join(type["namespaces"].get<std::vector<std::string>>(), "::"), strip_end_until_char(type["name"].get<std::string>(), '_'));
         std::string current_struct_type = "";
         for (const auto &ns :
              message["type"]["namespaces"]) {
@@ -506,7 +506,7 @@ auto get_fixed_template_strings(const nlohmann::json &members) -> nlohmann::json
     }
     if (rosidlcpp_core::is_namespaced(type)) {
       fixed_template_strings.insert(fmt::format(
-          "has_fixed_size<{}::{}>::value", fmt::join(type["namespaces"], "::"),
+          "has_fixed_size<{}::{}>::value", fmt::join(type["namespaces"].get<std::vector<std::string>>(), "::"),
           type["name"].get<std::string>()));
     }
   }
@@ -533,7 +533,7 @@ auto get_bounded_template_strings(const nlohmann::json &members) -> nlohmann::js
     }
     if (rosidlcpp_core::is_namespaced(type)) {
       bounded_template_strings.insert(fmt::format(
-          "has_bounded_size<{}::{}>::value", fmt::join(type["namespaces"], "::"),
+          "has_bounded_size<{}::{}>::value", fmt::join(type["namespaces"].get<std::vector<std::string>>(), "::"),
           type["name"].get<std::string>()));
     }
   }

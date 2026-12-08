@@ -713,6 +713,9 @@ auto parse_idl_file(const std::string& filename) -> json {
   typedefs["long double"] = "long double";  // TODO: Check
 
   std::ifstream file(filename);
+  if (!file) {
+    throw std::runtime_error("Could not open IDL file: " + filename);
+  }
   std::stringstream ss;
   ss << file.rdbuf();
   std::string content = ss.str();

@@ -70,7 +70,7 @@ auto escape_unicode(const std::string &input) -> std::string {
 auto to_type_name(const nlohmann::json &type) -> std::string {
   assert(type.contains("namespaces") && "Type is missing namespaces");
 
-  return fmt::format("{}/{}", fmt::join(type["namespaces"], "/"), type["name"].get<std::string>());
+  return fmt::format("{}/{}", fmt::join(type["namespaces"].get<std::vector<std::string>>(), "/"), type["name"].get<std::string>());
 }
 
 void add_message(const nlohmann::json &msg, nlohmann::ordered_json &type_description_json) {
@@ -286,7 +286,7 @@ auto field_type_nested_type_name(const nlohmann::json &ftype) -> std::string {
   nlohmann::json value_type = ftype.contains("value_type") ? ftype["value_type"] : ftype;
 
   if (value_type.contains("namespaces")) {
-    return fmt::format("{}/{}", fmt::join(value_type["namespaces"], "/"), value_type["name"].get<std::string>());
+    return fmt::format("{}/{}", fmt::join(value_type["namespaces"].get<std::vector<std::string>>(), "/"), value_type["name"].get<std::string>());
   }
 
   if (false /* Named type ? */) {  // TODO: Figure out what named types are

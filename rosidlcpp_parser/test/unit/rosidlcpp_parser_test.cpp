@@ -21,9 +21,14 @@
 
 #include <string>
 #include <string_view>
+#include <stdexcept>
 #include <utility>
 
 using namespace rosidlcpp_parser;
+
+TEST(RosIdlParserTest, MissingIdlFileThrows) {
+  EXPECT_THROW(parse_idl_file("nonexistent_rosidlcpp_test_file.idl"), std::runtime_error);
+}
 
 TEST(RosIdlParserTest, RemoveWhiteSpace) {
   std::string_view test_string_1 = "   a";

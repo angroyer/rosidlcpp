@@ -24,7 +24,7 @@ else()
       "rosidlcpp_typesupport_fastrtps_c:rosidlcpp_typesupport_fastrtps_c_generate_interfaces.cmake"
     )
 
-    set(rosidlcpp_typesupport_fastrtps_c_BIN "${rosidlcpp_typesupport_fastrtps_c_DIR}/../../../lib/rosidlcpp_typesupport_fastrtps_c/rosidlcpp_typesupport_fastrtps_c")
+    set(rosidlcpp_typesupport_fastrtps_c_BIN "${rosidlcpp_typesupport_fastrtps_c_DIR}/../../../lib/rosidlcpp_typesupport_fastrtps_c/rosidlcpp_typesupport_fastrtps_c@CMAKE_EXECUTABLE_SUFFIX@")
     normalize_path(rosidlcpp_typesupport_fastrtps_c_BIN "${rosidlcpp_typesupport_fastrtps_c_BIN}")
 
     set(rosidlcpp_typesupport_fastrtps_c_TEMPLATE_DIR "${rosidlcpp_typesupport_fastrtps_c_DIR}/../resource")
