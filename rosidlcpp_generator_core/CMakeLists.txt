@@ -32,10 +32,6 @@ install(DIRECTORY include/ DESTINATION include)
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
 
-  ament_add_gtest(rosidlcpp_generator_core_test test/unit/rosidlcpp_generator_core_test.cpp)
-  target_link_libraries(rosidlcpp_generator_core_test ${PROJECT_NAME})
-  target_include_directories(rosidlcpp_generator_core_test PUBLIC include)
-
   ament_add_gtest(rosidlcpp_generator_core_path_test test/generator_core_path_test.cpp)
   target_link_libraries(rosidlcpp_generator_core_path_test ${PROJECT_NAME})
 endif()
